@@ -57,6 +57,24 @@ interface, and `snd-usb-audio` on the three audio ones:
 
 If the microphone records only silence, check that the boom is down.
 
+## Optional: name the audio devices
+
+`52-a50-playstation.conf` makes the output show up as "A50 PlayStation" and the microphone as
+"A50 PlayStation Mic" in volume controls. It only changes these names, and the reset fix does not
+depend on it. It needs WirePlumber 0.5 or newer, the service that manages PipeWire audio devices
+(check with `wireplumber --version`).
+
+As your normal user, without `sudo`:
+
+```sh
+mkdir -p ~/.config/wireplumber/wireplumber.conf.d
+cp 52-a50-playstation.conf ~/.config/wireplumber/wireplumber.conf.d/
+systemctl --user restart wireplumber
+```
+
+The restart interrupts audio for a moment. To go back to the default names, delete the copied file
+and restart WirePlumber again.
+
 ## Uninstall
 
 ```sh
@@ -137,3 +155,6 @@ removes the race. It has not been tested on this headset.
 
 One headset (USB device revision 1.03) on CachyOS, with kernel 7.3.6, systemd 262 and
 PipeWire 1.6.12.
+
+The syntax of `52-a50-playstation.conf` was checked, but the names have not been confirmed on a
+running system yet.
