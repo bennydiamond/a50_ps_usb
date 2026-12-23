@@ -1,0 +1,4 @@
+# Astro A50 gen 5, PlayStation USB port (046d:0b1b).
+# Its HID interface fails under usbhid, which then resets the whole device every ~7 s.
+# Deauthorizing only that interface keeps USB audio (output and mic) connected.
+ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_interface", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="0b1b", ATTR{bInterfaceNumber}=="00", ATTR{authorized}="0"
